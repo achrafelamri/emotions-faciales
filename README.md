@@ -49,10 +49,35 @@ python -m streamlit run app.py
 
 ## Résultats
 
-| Modèle | Accuracy test | Temps d'entraînement |
+Entraînement sur Google Colab (GPU T4), jeu de test officiel de FER-2013 (7 178 images).
+
+| Modèle | Paramètres | Epochs | Temps | Accuracy test |
+|---|---|---|---|---|
+| CNN à partir de zéro | 322 599 | 41 | 11,7 min | 52,5 % |
+| MobileNetV2 (Transfer Learning) | 2 266 951 | 40 (10 + 30 de fine-tuning) | 14,7 min | 53,1 % |
+
+F1-score par émotion :
+
+| Émotion | CNN | MobileNetV2 |
 |---|---|---|
-| CNN à partir de zéro | à compléter | à compléter |
-| MobileNetV2 | à compléter | à compléter |
+| Colère (angry) | 0,371 | 0,445 |
+| Dégoût (disgust) | 0,298 | 0,326 |
+| Peur (fear) | 0,184 | 0,382 |
+| Joie (happy) | 0,792 | 0,741 |
+| Neutre (neutral) | 0,543 | 0,493 |
+| Tristesse (sad) | 0,394 | 0,426 |
+| Surprise (surprise) | 0,688 | 0,682 |
+
+Les deux modèles ont presque la même accuracy globale, mais ils ne se trompent pas de la même façon.
+La joie et la surprise sont les émotions les mieux reconnues par les deux modèles, car elles ont des signes très visibles
+(sourire, bouche et yeux ouverts). La peur est la plus difficile : le CNN n'en retrouve que 13 %, il la confond surtout
+avec la neutralité et la tristesse (21 % chacune). MobileNetV2 fait beaucoup mieux sur la peur (36 %) et la colère (54 %),
+mais il classe 32 % des images de dégoût comme de la colère. Pour les deux modèles, la tristesse est souvent prise pour
+un visage neutre (33 % pour le CNN, 19 % pour MobileNetV2).
+
+Nos scores restent un peu en dessous de ceux qu'on trouve souvent pour FER-2013 (autour de 65 % à 70 %). Les poids de classes
+font baisser un peu l'accuracy globale, puisqu'ils poussent le modèle à mieux traiter les classes rares au lieu de tout
+miser sur la joie. Plus d'epochs, une résolution plus grande pour MobileNetV2 ou un modèle plus profond devraient améliorer ces résultats.
 
 ## Limites
 
