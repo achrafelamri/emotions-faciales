@@ -26,17 +26,26 @@ LABELS_FR = {
 NEUTRAL = CLASSES.index("neutral")
 
 
+def trouver(nom):
+    # Accepte aussi les copies renommees par le navigateur, ex. "effnet_emotions (1).keras"
+    exact = MODEL_DIR / nom
+    if exact.is_file():
+        return exact
+    copies = sorted(MODEL_DIR.glob(nom.replace(".keras", "*.keras")))
+    return copies[0] if copies else None
+
+
 def facteur_par_defaut():
     f = MODEL_DIR / "facteur_neutre.txt"
     try:
         return float(f.read_text().strip())
     except (OSError, ValueError):
-        return 0.7
+        return 0.9
 
 
 @st.cache_resource
 def load_model(name):
-    return tf.keras.models.load_model(str(MODEL_DIR / name), compile=False)
+    return tf.keras.models.load_model(str(trouver(name)), compile=False)
 
 
 @st.cache_resource
@@ -70,9 +79,9 @@ def ajuster_neutre(proba, facteur):
     return p / p.sum()
 
 
-disponibles = [n for n, f in MODEL_FILES.items() if (MODEL_DIR / f).is_file()]
+disponibles = [n for n, f in MODEL_FILES.items() if trouver(f)]
 choix = disponibles.copy()
-if all((MODEL_DIR / MODEL_FILES[n]).is_file() for n in list(MODEL_FILES)[:2]):
+if all(trouver(MODEL_FILES[n]) for n in list(MODEL_FILES)[:2]):
     choix.insert(0, ENSEMBLE)
 if not choix:
     st.error("Aucun modele trouve dans le dossier models/.")
