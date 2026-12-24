@@ -12,11 +12,12 @@ st.caption("Projet Deep Learning - Ecole SupMTI - Achraf ELAMRI")
 
 MODEL_DIR = Path(__file__).resolve().parent / "models"
 MODEL_FILES = {
-    "CNN v2 (entraine a partir de zero)": "cnn_emotions.keras",
-    "EfficientNetB0 (Transfer Learning)": "effnet_emotions.keras",
-    "MobileNetV2 (version 1)": "mobilenet_emotions.keras",
+    "EfficientNetB0 v2 (Transfer Learning)": "effnet_emotions.keras",
+    "CNN v2 (entraine a partir de zero)": "cnn_v2_emotions.keras",
+    "CNN version 1": "cnn_emotions.keras",
+    "MobileNetV2 version 1": "mobilenet_emotions.keras",
 }
-ENSEMBLE = "Ensemble CNN v2 + EfficientNetB0"
+ENSEMBLE = "Ensemble EfficientNetB0 v2 + CNN v2"
 # Meme ordre que les dossiers de FER-2013 (ordre alphabetique)
 CLASSES = ["angry", "disgust", "fear", "happy", "neutral", "sad", "surprise"]
 LABELS_FR = {
